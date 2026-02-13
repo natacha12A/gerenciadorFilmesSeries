@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Filme ou Série</title>
+    <link rel="stylesheet" href="./cadastro.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-content">
+            <div class="form-header">
+                <a href="index.html" class="back-btn">← Voltar</a>
+                <h1>Cadastrar Filme ou Série</h1>
+            </div>
+
+            <div class="form-container">
+                <input type="hidden" id="filmeId">
+
+                <div class="form-group">
+                    <label for="titulo">Título do Filme ou Série *</label>
+                    <input type="text" id="titulo" placeholder="Ex: Interestelar" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ano">Ano de Lançamento *</label>
+                    <input type="number" id="ano" placeholder="Ex: 2014" min="1900" max="2099" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoria">Categoria *</label>
+                    <select id="categoria" required>
+                        <option value="">Selecione um tipo</option>
+                        <option value="Ficção Científica">Ficção Científica</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Ação">Ação</option>
+                        <option value="Terror">Terror</option>
+                        <option value="Comédia">Comédia</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sinopse">Sinopse *</label>
+                    <textarea id="sinopse" placeholder="Descreva o enredo, atores principais, etc..." rows="5" required></textarea>
+                </div>
+
+                <button onclick="salvarFilme()" class="btn-submit">✓ Salvar Filme/Série</button>
+            </div>
+
+            <div id="successMessage" class="success-message" style="display: none;">
+                <p>✓ Filme ou série salvo com sucesso!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

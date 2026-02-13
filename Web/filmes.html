@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Coleção - Filmes</title>
+    <link rel="stylesheet" href="./filmes.css">
+</head>
+<body onload="listarFilmes()">
+    <div class="container">
+        <div class="products-content">
+            <div class="products-header">
+                <a href="index.html" class="back-btn">← Voltar para Home</a>
+                <h1>Minha Coleção</h1>
+                <p id="productCount">Carregando acervo...</p>
+            </div>
+
+            <div id="listaFilmes" class="products-grid"></div>
+
+            <div id="emptyMessage" class="empty-message" style="display: none;">
+                <p>📋 Nenhum filme ou série cadastrado ainda.</p>
+                <a href="cadastro.html" class="btn-secondary">Cadastrar Primeiro Filme</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>

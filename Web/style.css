@@ -1,0 +1,172 @@
+/* Paleta: #f9cbd6, #f2afbc, #9e182b, #f2e0d2 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #f9cbd6 0%, #f2e0d2 50%, #f2afbc 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2d050a;
+    padding: 20px;
+}
+
+.container {
+    max-width: 850px; /* Reduzi a largura máxima do container */
+    width: 100%;
+}
+
+/* LOGO SECTION */
+.logo-section {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.logo-section h1 {
+    font-size: 3.2em; /* Reduzi o tamanho do título */
+    color: #9e182b;
+    margin-bottom: 8px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0px rgba(242, 175, 188, 0.4);
+}
+
+.logo-section p {
+    font-size: 0.95em;
+    color: #9e182b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+/* GRID DE NAVEGAÇÃO */
+.cards-navigation {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px; /* Gap menor para compactar */
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* O CARD COMPACTO E ARREDONDADO */
+.nav-card {
+    background: #ffffff;
+    padding: 45px 30px; /* Reduzi o respiro interno */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    cursor: pointer;
+    min-height: 320px; /* Altura menor */
+    position: relative;
+    border-radius: 12px; /* BORDAS ARREDONDADAS */
+    border: 1px solid rgba(158, 24, 43, 0.1);
+    box-shadow: 
+        6px 6px 0px #9e182b, /* Sombra sólida menor */
+        15px 15px 30px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+/* Linha decorativa no topo adaptada ao arredondamento */
+.nav-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 5px;
+    background: #9e182b;
+    transition: width 0.4s ease;
+}
+
+.nav-card:hover::after {
+    width: 100%;
+}
+
+.nav-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 
+        10px 10px 0px #f2afbc,
+        20px 20px 40px rgba(158, 24, 43, 0.1);
+}
+
+/* ÍCONES */
+.card-icon {
+    font-size: 3.8em; /* Ícones menores */
+    margin-bottom: 20px;
+    transition: transform 0.5s ease;
+}
+
+.nav-card:hover .card-icon {
+    transform: scale(1.1) rotate(-3deg);
+}
+
+.nav-card h2 {
+    color: #9e182b;
+    font-size: 1.6rem; /* Texto menor */
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.nav-card p {
+    color: #666;
+    font-size: 0.95rem; /* Texto menor */
+    line-height: 1.5;
+    margin-bottom: 25px;
+    max-width: 240px;
+    text-align: center;
+}
+
+/* BOTÃO MAIS DELICADO */
+.btn-fake {
+    display: inline-block;
+    background: #2d050a;
+    color: #f2e0d2;
+    padding: 12px 35px; /* Botão menor */
+    font-weight: 700;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 6px; /* Botão também levemente arredondado */
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.nav-card:hover .btn-fake {
+    background: #9e182b;
+    color: white;
+    letter-spacing: 3px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .logo-section h1 {
+        font-size: 2.5em;
+    }
+    
+    .cards-navigation {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .nav-card {
+        padding: 40px 20px;
+        min-height: auto;
+    }
+}

@@ -1,0 +1,165 @@
+/* Paleta: #f9cbd6, #f2afbc, #9e182b, #f2e0d2 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f2e0d2;
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+    overflow: hidden; /* Evita rolagem no body */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Elementos de fundo */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+body::before {
+    top: -10%;
+    left: -10%;
+    width: 450px;
+    height: 450px;
+    background: #f9cbd6;
+    opacity: 0.5;
+}
+
+body::after {
+    bottom: -10%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: #f2afbc;
+    opacity: 0.3;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(30px, 30px); }
+}
+
+.form-content {
+    background: white;
+    padding: 40px 45px; /* Equilíbrio de respiro interno */
+    width: 100%;
+    max-width: 480px; /* Largura ideal para não ser nem gigante, nem apertado */
+    border-left: 10px solid #9e182b; 
+    box-shadow: 20px 20px 0px rgba(158, 24, 43, 0.05);
+    transition: all 0.4s ease;
+}
+
+.form-header {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f2e0d2;
+}
+
+.back-btn {
+    color: #9e182b;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.form-header h1 {
+    color: #9e182b;
+    font-size: 1.9rem; /* Tamanho marcante mas contido */
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+/* FORMULÁRIO */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px; /* Espaçamento vertical otimizado para caber na tela */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: #9e182b;
+    font-weight: 800;
+    margin-bottom: 6px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px 0;
+    border: none;
+    border-bottom: 2px solid #f2e0d2;
+    background: transparent;
+    font-size: 1rem;
+    color: #333;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-bottom-color: #9e182b;
+}
+
+/* Textarea otimizado para economizar altura */
+.form-group textarea {
+    background: #fffafa;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #f2e0d2;
+    border-left: 4px solid #f2e0d2;
+    font-size: 0.95rem;
+    height: 90px; /* Altura suficiente para texto sem esticar o form */
+    resize: none;
+}
+
+.btn-submit {
+    background: #9e182b;
+    color: white;
+    padding: 16px;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    background: #333;
+    letter-spacing: 4px;
+}
+
+/* Ajustes para telas muito pequenas (celulares) */
+@media (max-height: 700px) {
+    .form-content { padding: 30px; }
+    .form-container { gap: 15px; }
+    .form-header { margin-bottom: 20px; }
+}

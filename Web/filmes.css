@@ -1,0 +1,244 @@
+/* PROJETO: Coleção de Filmes - Estilo Editorial Minimalista
+   Paleta: #f9cbd6 (Rosa claro), #f2afbc (Rosa médio), #9e182b (Vinho), #f2e0d2 (Bege/Pele) 
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f2e0d2;
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #333;
+    /* Gradiente sutil para profundidade */
+    background: radial-gradient(circle at top right, #f9cbd6, #f2e0d2);
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- HEADER DA PÁGINA --- */
+.products-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 50px;
+    background: white;
+    padding: 30px 40px;
+    border-left: 12px solid #9e182b;
+    box-shadow: 20px 20px 0px rgba(158, 24, 43, 0.05);
+}
+
+.back-btn {
+    background: transparent;
+    color: #9e182b;
+    padding: 10px 20px;
+    border: 2px solid #9e182b;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #9e182b;
+    color: white;
+    transform: translateX(-5px);
+}
+
+.products-header h1 {
+    color: #9e182b;
+    font-size: 2em;
+    font-weight: 900;
+    flex: 1;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+#productCount {
+    color: #9e182b;
+    font-weight: 700;
+    font-size: 0.85em;
+    opacity: 0.6;
+    text-transform: uppercase;
+}
+
+/* --- GRID DE CARDS --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+/* --- CARD UNIFICADO --- */
+.product-card {
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-top: 6px solid #9e182b;
+    box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 20px 20px 0px rgba(158, 24, 43, 0.1);
+}
+
+.product-header {
+    padding: 25px 25px 5px 25px;
+}
+
+.product-name {
+    font-size: 1.6em;
+    font-weight: 900;
+    color: #9e182b;
+    text-transform: uppercase;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.product-body {
+    padding: 10px 25px 25px 25px;
+    flex-grow: 1;
+}
+
+.product-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.product-category {
+    background: #f9cbd6;
+    color: #9e182b;
+    padding: 4px 12px;
+    font-size: 0.7em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-year {
+    font-size: 0.85em;
+    font-weight: 800;
+    color: #888;
+    font-family: monospace;
+}
+
+.product-description {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #555;
+    font-style: italic;
+    border-top: 1px solid #f2e0d2;
+    padding-top: 15px;
+}
+
+/* --- RODAPÉ E BOTÕES --- */
+.product-footer {
+    padding: 20px 25px;
+    background: #fafafa;
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid #eee;
+}
+
+.btn-edit, .btn-delete {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    font-weight: 800;
+    font-size: 0.75em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-edit {
+    background: #f2e0d2;
+    color: #9e182b;
+}
+
+.btn-edit:hover {
+    background: #f2afbc;
+}
+
+.btn-delete {
+    background: transparent;
+    color: #9e182b;
+    border: 1px solid #9e182b;
+}
+
+.btn-delete:hover {
+    background: #9e182b;
+    color: white;
+}
+
+/* --- MENSAGEM VAZIA E BOTÃO SECUNDÁRIO --- */
+.empty-message {
+    grid-column: 1 / -1;
+    background: white;
+    padding: 60px 40px;
+    text-align: center;
+    border-left: 12px solid #9e182b;
+    box-shadow: 20px 20px 0px rgba(158, 24, 43, 0.05);
+}
+
+.empty-message p {
+    color: #9e182b;
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background: #9e182b;
+    color: white;
+    padding: 15px 35px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #7a1220;
+    transform: translateY(-3px);
+    box-shadow: 0px 10px 20px rgba(158, 24, 43, 0.2);
+}
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 768px) {
+    .products-header {
+        padding: 30px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .products-header h1 {
+        font-size: 1.6em;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
